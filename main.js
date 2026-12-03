@@ -6,6 +6,7 @@ const SUPABASE_URL = 'https://linsejwevazyvwxbloiz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Ag6z-vgDxd9FE5wEdlXsrQ_ByL8sxbY';
 const WHATSAPP_NUMERO = '5542988919135'; 
 
+// Horários definidos corretamente
 const HORARIOS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
 let supabaseClient = null;
 if (typeof supabase !== 'undefined') supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -55,59 +56,51 @@ if (form) {
   };
 
   const dataInput = document.getElementById('data');
-  const horaInput = document.getElementById('hora');
-  const botoesHorarios = document.getElementById('botoes-horarios');
+  const horaSelect = document.getElementById('hora');
   
   const hoje = new Date(); hoje.setHours(0,0,0,0); 
   dataInput.min = hoje.toISOString().split('T')[0];
 
-  // --- NOVA FUNÇÃO: CRIA BOTÕES DE HORÁRIOS ---
+  // Função que preenche o Select
   const preencherHorarios = (ocupados = []) => {
-    botoesHorarios.innerHTML = ''; 
-    horaInput.value = ''; // Limpa o horário selecionado anteriormente
-
+    horaSelect.innerHTML = '<option value="">Selecione o horário…</option>';
+    
     HORARIOS.forEach(h => {
-      const btn = document.createElement('button');
-      btn.type = 'button'; // Impede que o botão envie o formulário sem querer
-      btn.className = 'btn-horario';
-      btn.textContent = h;
-
+      const opt = document.createElement('option');
+      opt.value = h; // O valor enviado para o banco é EXATAMENTE "08:00", "09:00", etc.
+      
       if (ocupados.includes(h)) {
-        btn.disabled = true;
-        btn.classList.add('ocupado');
-        btn.title = 'Horário indisponível';
+        opt.disabled = true;
+        opt.textContent = `${h} — ocupado`;
+        opt.style.color = '#ff4d4d';
       } else {
-        btn.onclick = () => {
-          // Remove a seleção de todos
-          document.querySelectorAll('.btn-horario').forEach(b => b.classList.remove('selected'));
-          // Marca o botão clicado
-          btn.classList.add('selected');
-          // Salva o valor no campo oculto para o form enviar
-          horaInput.value = h;
-          // Remove erro se tiver
-          showError('hora', '');
-        };
+        opt.textContent = h;
       }
-      botoesHorarios.appendChild(btn);
+      horaSelect.appendChild(opt);
     });
+    
+    horaSelect.disabled = false;
   };
 
   const carregarHorarios = async () => {
     const data = dataInput.value;
+    
     if (!data || !supabaseClient) { 
-      botoesHorarios.innerHTML = '<p style="color: #a0a0a0; font-size: 0.9rem;">Selecione uma data para ver os horários.</p>';
+      horaSelect.innerHTML = '<option value="">Selecione uma data primeiro</option>';
+      horaSelect.disabled = true;
       return; 
     }
     
-    botoesHorarios.innerHTML = '<p style="color: #a0a0a0; font-size: 0.9rem;">Carregando horários...</p>';
-    
+    horaSelect.innerHTML = '<option value="">Carregando…</option>';
+    horaSelect.disabled = true;
+
     try {
       const { data: rows, error } = await supabaseClient.from('horarios_ocupados').select('hora').eq('data', data);
       if (error) throw error;
       const ocupados = (rows || []).map(r => (r.hora || '').slice(0, 5));
       preencherHorarios(ocupados);
     } catch (error) { 
-      preencherHorarios([]); // Se der erro na busca, libera todos
+      preencherHorarios([]);
     }
   };
 
@@ -137,18 +130,18 @@ if (form) {
       telefone: document.getElementById('telefone').value,
       servico: document.getElementById('servico').value,
       data: dataInput.value, 
-      hora: horaInput.value // Pega o valor do botão que foi clicado
+      hora: horaSelect.value
     };
 
     const { error } = await supabaseClient.from('agendamentos').insert([dados]);
     
     if (error) {
-      console.error(error);
+      console.error("Erro Supabase:", error);
       if (error.code === '23505') { 
         alert('Ops! Esse horário acabou de ser ocupado. Escolha outro.'); 
         carregarHorarios(); 
       } else { 
-        alert('Erro ao enviar: ' + error.message); 
+        alert('Erro ao enviar. Verifique o console (F12) ou tente novamente.'); 
       }
       btnSubmit.disabled = false; 
       btnSubmit.textContent = 'Confirmar agendamento'; 
@@ -175,7 +168,8 @@ if (form) {
   document.getElementById('novo-agendamento')?.addEventListener('click', () => {
     form.reset(); 
     limparErros(); 
-    botoesHorarios.innerHTML = '<p style="color: #a0a0a0; font-size: 0.9rem;">Selecione uma data para ver os horários.</p>';
+    horaSelect.innerHTML = '<option value="">Selecione uma data primeiro</option>';
+    horaSelect.disabled = true;
     sucesso.hidden = true; 
     form.hidden = false; 
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
