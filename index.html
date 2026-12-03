@@ -4,24 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Waki Barbearia — Estilo e Tradição</title>
-  <meta name="description" content="Waki Barbearia: cortes clássicos, barba e cuidado masculino.">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { --bg: #0a0a0a; --surface: #141414; --surface-2: #1c1c1c; --text: #f5f5f5; --muted: #a0a0a0; --accent: #e11d2e; --accent-dark: #b01422; --accent-glow: rgba(225, 29, 46, 0.25); --radius: 12px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .header { position: sticky; top: 0; z-index: 50; background: rgba(10, 10, 10, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #2a0a0e; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .logo span { color: var(--accent); font-weight: 400; }
+    .header nav a { color: var(--muted); margin-left: 20px; font-size: 0.95rem; }
+    .header nav a:hover { color: var(--accent); text-decoration: none; }
+    .hero { padding: 100px 0 80px; background: radial-gradient(circle at 20% 20%, var(--accent-glow), transparent 50%), radial-gradient(circle at 80% 60%, rgba(225, 29, 46, 0.15), transparent 55%); text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero h1::after { content: ""; display: block; width: 80px; height: 4px; margin: 22px auto 0; background: var(--accent); border-radius: 2px; }
+    .hero p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+    .section { padding: 80px 0; } .section-alt { background: var(--surface); }
+    .section h2 { font-size: 1.8rem; margin-bottom: 32px; } .section > .container > h2 { text-align: center; }
+    .section > .container > h2::after { content: ""; display: block; width: 50px; height: 3px; margin: 14px auto 0; background: var(--accent); border-radius: 2px; }
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card { background: var(--surface); border: 1px solid #2a1013; padding: 24px; border-radius: var(--radius); transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .section-alt .card { background: var(--surface-2); }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 8px 24px rgba(225, 29, 46, 0.15); }
+    .card h3 { margin-bottom: 8px; } .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; } .price { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+    .btn { display: inline-block; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; font-size: 1rem; transition: background .2s, color .2s, transform .1s, box-shadow .2s; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(225, 29, 46, 0.3); }
+    .btn-primary:hover { background: var(--accent-dark); box-shadow: 0 6px 20px rgba(225, 29, 46, 0.45); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid #444; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .cookie-banner { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 720px; background: var(--surface); border: 1px solid #3a1218; border-radius: var(--radius); padding: 20px 24px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; z-index: 100; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(225, 29, 46, 0.1); }
+    .cookie-banner p { font-size: 0.9rem; color: var(--muted); flex: 1; min-width: 220px; } .cookie-actions { display: flex; gap: 10px; }
+    .footer { background: var(--surface); border-top: 1px solid #2a0a0e; padding: 30px 0; margin-top: 40px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; color: var(--muted); }
+    .footer nav a { margin-left: 16px; color: var(--muted); } .footer nav a:hover { color: var(--accent); }
+    @media (max-width: 640px) { .header nav a { margin-left: 12px; font-size: 0.85rem; } .cookie-banner { flex-direction: column; align-items: stretch; text-align: center; } .cookie-actions { justify-content: center; } }
+  </style>
 </head>
 <body>
-
-  <!-- BANNER DE COOKIES -->
-  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite">
-    <p>
-      Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa
-      <a href="privacidade.html">Política de Privacidade</a>.
-    </p>
+  <div id="cookie-banner" class="cookie-banner" role="dialog">
+    <p>Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
     <div class="cookie-actions">
       <button id="cookie-accept" class="btn btn-primary">Aceitar</button>
       <button id="cookie-decline" class="btn btn-ghost">Recusar</button>
     </div>
   </div>
 
-  <!-- HEADER -->
   <header class="header">
     <div class="container header-inner">
       <a href="index.html" class="logo">Waki <span>Barbearia</span></a>
@@ -34,7 +63,6 @@
     </div>
   </header>
 
-  <!-- HERO -->
   <section class="hero">
     <div class="container">
       <h1>Estilo que marca.<br>Tradição que fica.</h1>
@@ -43,71 +71,44 @@
     </div>
   </section>
 
-  <!-- SERVIÇOS -->
   <section id="servicos" class="section">
     <div class="container">
       <h2>Serviços</h2>
       <div class="grid">
-        <div class="card">
-          <h3>Corte Masculino</h3>
-          <p>Clássico, degradê ou moderno — do jeito que você gosta.</p>
-          <span class="price">R$ 45</span>
-        </div>
-        <div class="card">
-          <h3>Barba</h3>
-          <p>Modelagem, navalha e toalha quente.</p>
-          <span class="price">R$ 35</span>
-        </div>
-        <div class="card">
-          <h3>Corte + Barba</h3>
-          <p>O combo completo para sair renovado.</p>
-          <span class="price">R$ 70</span>
-        </div>
-        <div class="card">
-          <h3>Pezinho / Acabamento</h3>
-          <p>Retoque rápido entre cortes.</p>
-          <span class="price">R$ 20</span>
-        </div>
+        <div class="card"><h3>Corte Masculino</h3><p>Clássico, degradê ou moderno.</p><span class="price">R$ 45</span></div>
+        <div class="card"><h3>Barba</h3><p>Modelagem, navalha e toalha quente.</p><span class="price">R$ 35</span></div>
+        <div class="card"><h3>Corte + Barba</h3><p>O combo completo para sair renovado.</p><span class="price">R$ 70</span></div>
+        <div class="card"><h3>Pezinho</h3><p>Retoque rápido entre cortes.</p><span class="price">R$ 20</span></div>
       </div>
     </div>
   </section>
 
-  <!-- SOBRE -->
   <section id="sobre" class="section section-alt">
     <div class="container">
       <h2>Sobre a Waki</h2>
-      <p>
-        A Waki Barbearia nasceu com a missão de resgatar o prazer de ir ao barbeiro:
-        ambiente tranquilo, conversa boa e um corte feito com capricho. Aqui você não
-        é só mais um cliente — é parte da casa.
-      </p>
+      <p style="text-align:center; max-width: 800px; margin: 0 auto; color: var(--muted);">A Waki Barbearia nasceu com a missão de resgatar o prazer de ir ao barbeiro: ambiente tranquilo, conversa boa e um corte feito com capricho.</p>
     </div>
   </section>
 
-  <!-- CONTATO -->
   <section id="contato" class="section">
     <div class="container">
       <h2>Contato</h2>
-      <p>📍 Rua Exemplo, 123 — Centro</p>
-      <p>📞 (11) 91234-5678</p>
-      <p>🕒 Seg a Sáb — 08h às 19h</p>
+      <div style="text-align:center; color: var(--muted);">
+        <p>📍 Rua Exemplo, 123 — Centro</p>
+        <p>📞 (42) 98891-9135</p>
+        <p>🕒 Seg a Sáb — 08h às 19h</p>
+      </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="ano"></span> Waki Barbearia. Todos os direitos reservados.</p>
-      <nav>
-        <a href="privacidade.html">Política de Privacidade</a>
-        <a href="termos.html">Termos e Condições</a>
-      </nav>
+      <nav><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></nav>
     </div>
   </footer>
 
-  <!-- SDK do Supabase (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Script principal -->
   <script src="main.js"></script>
 </body>
 </html>
