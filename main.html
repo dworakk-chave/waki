@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar — Waki Barbearia</title>
+  <meta name="description" content="Agende seu horário na Waki Barbearia.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BANNER DE COOKIES -->
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite">
+    <p>
+      Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa
+      <a href="privacidade.html">Política de Privacidade</a>.
+    </p>
+    <div class="cookie-actions">
+      <button id="cookie-accept" class="btn btn-primary">Aceitar</button>
+      <button id="cookie-decline" class="btn btn-ghost">Recusar</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Waki <span>Barbearia</span></a>
+      <nav>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="main.html">Agendar</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- AGENDAMENTO -->
+  <section class="section">
+    <div class="container">
+      <h2>Agendar horário</h2>
+
+      <form id="form-agendamento" class="form" novalidate>
+        <div class="field">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" name="nome" required minlength="3">
+          <small class="error" data-error-for="nome"></small>
+        </div>
+
+        <div class="field">
+          <label for="telefone">Telefone (WhatsApp) *</label>
+          <input type="tel" id="telefone" name="telefone" required placeholder="(11) 91234-5678">
+          <small class="error" data-error-for="telefone"></small>
+        </div>
+
+        <div class="field">
+          <label for="servico">Serviço *</label>
+          <select id="servico" name="servico" required>
+            <option value="">Selecione…</option>
+            <option value="Corte Masculino">Corte Masculino — R$ 45</option>
+            <option value="Barba">Barba — R$ 35</option>
+            <option value="Corte + Barba">Corte + Barba — R$ 70</option>
+            <option value="Pezinho">Pezinho — R$ 20</option>
+          </select>
+          <small class="error" data-error-for="servico"></small>
+        </div>
+
+        <div class="field">
+          <label for="data">Data *</label>
+          <input type="date" id="data" name="data" required>
+          <small class="error" data-error-for="data"></small>
+        </div>
+
+        <div class="field">
+          <label for="hora">Horário *</label>
+          <input type="time" id="hora" name="hora" required min="08:00" max="19:00">
+          <small class="error" data-error-for="hora"></small>
+        </div>
+
+        <div class="field field-check">
+          <label>
+            <input type="checkbox" id="aceite" required>
+            Li e aceito os <a href="termos.html" target="_blank">Termos</a> e a
+            <a href="privacidade.html" target="_blank">Política de Privacidade</a>. *
+          </label>
+          <small class="error" data-error-for="aceite"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Confirmar agendamento</button>
+      </form>
+
+      <!-- MENSAGEM DE SUCESSO -->
+      <div id="sucesso" class="sucesso" hidden>
+        <h3>✅ Agendamento finalizado!</h3>
+        <p>Recebemos seu pedido. Entraremos em contato pelo WhatsApp para confirmar.</p>
+        <button id="novo-agendamento" class="btn btn-ghost">Fazer novo agendamento</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="ano"></span> Waki Barbearia. Todos os direitos reservados.</p>
+      <nav>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos e Condições</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- SDK do Supabase (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Script principal -->
+  <script src="main.js"></script>
+</body>
+</html>

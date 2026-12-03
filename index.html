@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waki Barbearia — Estilo e Tradição</title>
+  <meta name="description" content="Waki Barbearia: cortes clássicos, barba e cuidado masculino.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BANNER DE COOKIES -->
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite">
+    <p>
+      Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa
+      <a href="privacidade.html">Política de Privacidade</a>.
+    </p>
+    <div class="cookie-actions">
+      <button id="cookie-accept" class="btn btn-primary">Aceitar</button>
+      <button id="cookie-decline" class="btn btn-ghost">Recusar</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Waki <span>Barbearia</span></a>
+      <nav>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="main.html">Agendar</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Estilo que marca.<br>Tradição que fica.</h1>
+      <p>Cortes clássicos, barba impecável e aquele atendimento de bairro que você confia.</p>
+      <a href="main.html" class="btn btn-primary">Agendar horário</a>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" class="section">
+    <div class="container">
+      <h2>Serviços</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Corte Masculino</h3>
+          <p>Clássico, degradê ou moderno — do jeito que você gosta.</p>
+          <span class="price">R$ 45</span>
+        </div>
+        <div class="card">
+          <h3>Barba</h3>
+          <p>Modelagem, navalha e toalha quente.</p>
+          <span class="price">R$ 35</span>
+        </div>
+        <div class="card">
+          <h3>Corte + Barba</h3>
+          <p>O combo completo para sair renovado.</p>
+          <span class="price">R$ 70</span>
+        </div>
+        <div class="card">
+          <h3>Pezinho / Acabamento</h3>
+          <p>Retoque rápido entre cortes.</p>
+          <span class="price">R$ 20</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="section section-alt">
+    <div class="container">
+      <h2>Sobre a Waki</h2>
+      <p>
+        A Waki Barbearia nasceu com a missão de resgatar o prazer de ir ao barbeiro:
+        ambiente tranquilo, conversa boa e um corte feito com capricho. Aqui você não
+        é só mais um cliente — é parte da casa.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="section">
+    <div class="container">
+      <h2>Contato</h2>
+      <p>📍 Rua Exemplo, 123 — Centro</p>
+      <p>📞 (11) 91234-5678</p>
+      <p>🕒 Seg a Sáb — 08h às 19h</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="ano"></span> Waki Barbearia. Todos os direitos reservados.</p>
+      <nav>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos e Condições</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- SDK do Supabase (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Script principal -->
+  <script src="main.js"></script>
+</body>
+</html>
