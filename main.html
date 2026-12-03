@@ -59,13 +59,12 @@
           <small class="error" data-error-for="data"></small>
         </div>
         
-        <!-- NOVO CAMPO DE HORÁRIOS EM BOTÕES -->
+        <!-- MENU SUSPENSO DE HORÁRIO -->
         <div class="field">
-          <label>Horário *</label>
-          <div id="botoes-horarios" class="grid-horarios">
-            <p style="color: #a0a0a0; font-size: 0.9rem;">Selecione uma data para ver os horários.</p>
-          </div>
-          <input type="hidden" id="hora" required> <!-- Campo invisível que guarda a hora escolhida -->
+          <label for="hora">Horário *</label>
+          <select id="hora" required disabled>
+            <option value="">Selecione uma data primeiro</option>
+          </select>
           <small class="error" data-error-for="hora"></small>
         </div>
 
